@@ -1,0 +1,6 @@
+{
+  "name": "VTU FeeConnect",
+  "description": "One Platform. All Fees. Complete Transparency. Unified VTU and college fee management app for students and administrators.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

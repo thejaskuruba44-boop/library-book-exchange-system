@@ -1,0 +1,441 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Payment — VTU FeeConnect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#0F172A',
+        'brand-royal': '#1E40AF',
+        'brand-canvas': '#F8FAFC',
+        'brand-success': '#15803D',
+        'brand-pending': '#B45309',
+        'brand-penalty': '#B91C1C',
+        'light-primary': '#0F172A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E2E8F0',
+        'light-on-primary-container': '#0F172A',
+        'light-secondary': '#1E40AF',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBEAFE',
+        'light-on-secondary-container': '#1E3A8A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-success': '#15803D',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#DCFCE7',
+        'light-on-success-container': '#14532D',
+        'light-pending': '#B45309',
+        'light-on-pending': '#FFFFFF',
+        'light-pending-container': '#FEF3C7',
+        'light-on-pending-container': '#78350F',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;family=Red+Hat+Display:wght@600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-light-primary/40 lg:hidden"></div>
+
+  <!-- Student Sidebar Navigation (Shared Shell Verbatim) -->
+  <aside id="student-sidebar" class="fixed inset-y-0 left-0 z-50 w-[260px] bg-light-surface border-r border-light-outline-variant min-h-[1024px] flex flex-col transform -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-20 px-gutter-lg flex items-center justify-between border-b border-light-surface-container-high">
+      <a href="../home/HomeLanding.html" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"></path>
+            <path d="M9 12l2 2 4-4"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-light-primary leading-tight">VTU FeeConnect</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant">Student Portal</span>
+        </div>
+      </a>
+      <button id="close-sidebar-btn" type="button" aria-label="Close sidebar" class="lg:hidden text-light-on-surface-variant hover:text-light-primary">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <nav class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-1 overflow-y-auto" aria-label="Student Dashboard Navigation">
+      <a href="../student-dashboard/StudentDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded DEFAULT text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+        <span>Dashboard</span>
+      </a>
+      <a href="../fee-structure/CompleteFeeStructure.html" class="flex items-center gap-3 px-3 py-2.5 rounded DEFAULT text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">table_chart</span>
+        <span>My Fee Structure</span>
+      </a>
+      <a href="#vtu-account" class="flex items-center gap-3 px-3 py-2.5 rounded DEFAULT text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance</span>
+        <span>VTU Fee Account</span>
+      </a>
+      <a href="#college-account" class="flex items-center gap-3 px-3 py-2.5 rounded DEFAULT text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+        <span>College Fee Account</span>
+      </a>
+      <a href="../online-payment/OnlinePayment.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded DEFAULT bg-light-primary text-light-on-primary font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+        <span>Pay Fees</span>
+      </a>
+      <a href="#penalties" class="flex items-center justify-between px-3 py-2.5 rounded DEFAULT text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change">
+        <span class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">gavel</span>
+          <span>Penalties</span>
+        </span>
+        <span class="px-2 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-md tabular-nums">2</span>
+      </a>
+      <a href="#payment-history" class="flex items-center gap-3 px-3 py-2.5 rounded DEFAULT text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+        <span>Payment History</span>
+      </a>
+      <a href="#download-receipts" class="flex items-center gap-3 px-3 py-2.5 rounded DEFAULT text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+        <span>Download Receipts</span>
+      </a>
+      <a href="#help-support" class="flex items-center gap-3 px-3 py-2.5 rounded DEFAULT text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+        <span>Help &amp; Support</span>
+      </a>
+    </nav>
+
+    <div class="p-gutter-md border-t border-light-surface-container-high flex flex-col gap-1">
+      <a href="#profile" class="flex items-center gap-3 px-3 py-2 rounded DEFAULT text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+        <span>Profile</span>
+      </a>
+      <a href="../home/HomeLanding.html" class="flex items-center gap-3 px-3 py-2 rounded DEFAULT text-light-error hover:bg-light-error-container font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        <span>Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 h-20 bg-light-surface border-b border-light-outline-variant px-gutter-md md:px-gutter-xl flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <button id="open-sidebar-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded DEFAULT bg-light-surface-container text-light-primary">
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+        <div>
+          <h1 class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">Online Fee Payment</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant hidden sm:block" data-design-text-token="body-sm">Encrypted Checkout • Duplicate Payment Protection Active</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">info</span>
+          <span>Demo Data</span>
+        </span>
+        <div class="flex items-center gap-2.5 pl-gutter-sm border-l border-light-outline-variant">
+          <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-md">AK</div>
+          <div class="hidden md:flex flex-col">
+            <span class="font-label text-label-md text-light-primary">Aarav Kulkarni</span>
+            <span class="font-mono text-body-sm text-light-on-surface-variant">1RV23CS042</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- View State Switcher (for testing Checkout / Success / Failure screens) -->
+      <section class="bg-light-surface rounded-lg border border-light-outline-variant p-gutter-sm shadow-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+        <span class="font-label text-label-md text-light-on-surface-variant px-2">Preview Payment State:</span>
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <button type="button" data-state-btn="checkout" class="state-btn px-3 py-1.5 rounded DEFAULT bg-light-primary text-light-on-primary font-label text-label-md">1. Checkout</button>
+          <button type="button" data-state-btn="success" class="state-btn px-3 py-1.5 rounded DEFAULT bg-light-surface-container text-light-on-surface-variant font-label text-label-md hover:bg-light-success-container hover:text-light-on-success-container">2. Payment Success</button>
+          <button type="button" data-state-btn="failure" class="state-btn px-3 py-1.5 rounded DEFAULT bg-light-surface-container text-light-on-surface-variant font-label text-label-md hover:bg-light-error-container hover:text-light-on-error-container">3. Payment Failure</button>
+        </div>
+      </section>
+
+      <!-- STATE 1: CHECKOUT -->
+      <section id="view-checkout" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <!-- Left: Payment Methods -->
+        <div class="lg:col-span-7 bg-light-surface rounded-lg border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+          <div>
+            <h2 class="font-headline text-headline-sm text-light-primary mb-1" data-design-text-token="headline-sm">Select Payment Method</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Choose your preferred digital payment option. No fabricated official bank details are displayed.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="cursor-pointer p-gutter-md rounded-lg border-2 border-light-secondary bg-light-secondary-container/25 flex items-center gap-gutter-sm">
+              <input type="radio" name="pay_method" value="upi" checked class="text-light-secondary focus:ring-light-secondary shrink-0">
+              <div>
+                <div class="flex items-center gap-1.5 font-title text-title-md text-light-primary">
+                  <span class="material-symbols-outlined text-light-secondary" aria-hidden="true">bolt</span>
+                  <span>UPI</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5">GPay, PhonePe, BHIM</p>
+              </div>
+            </label>
+
+            <label class="cursor-pointer p-gutter-md rounded-lg border border-light-outline-variant hover:border-light-secondary flex items-center gap-gutter-sm">
+              <input type="radio" name="pay_method" value="qr" class="text-light-secondary focus:ring-light-secondary shrink-0">
+              <div>
+                <div class="flex items-center gap-1.5 font-title text-title-md text-light-primary">
+                  <span class="material-symbols-outlined text-light-secondary" aria-hidden="true">qr_code_2</span>
+                  <span>QR Code</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5">Scan dynamic UPI QR</p>
+              </div>
+            </label>
+
+            <label class="cursor-pointer p-gutter-md rounded-lg border border-light-outline-variant hover:border-light-secondary flex items-center gap-gutter-sm">
+              <input type="radio" name="pay_method" value="netbanking" class="text-light-secondary focus:ring-light-secondary shrink-0">
+              <div>
+                <div class="flex items-center gap-1.5 font-title text-title-md text-light-primary">
+                  <span class="material-symbols-outlined text-light-secondary" aria-hidden="true">account_balance</span>
+                  <span>Net Banking</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5">SBI, HDFC, ICICI &amp; 40+ banks</p>
+              </div>
+            </label>
+
+            <label class="cursor-pointer p-gutter-md rounded-lg border border-light-outline-variant hover:border-light-secondary flex items-center gap-gutter-sm">
+              <input type="radio" name="pay_method" value="gateway" class="text-light-secondary focus:ring-light-secondary shrink-0">
+              <div>
+                <div class="flex items-center gap-1.5 font-title text-title-md text-light-primary">
+                  <span class="material-symbols-outlined text-light-secondary" aria-hidden="true">credit_card</span>
+                  <span>Payment Gateway</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5">Cards &amp; Digital Wallets</p>
+              </div>
+            </label>
+          </div>
+
+          <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
+            <label for="upi-id-input" class="font-label text-label-md text-light-primary">Enter UPI ID</label>
+            <div class="flex flex-col sm:flex-row gap-gutter-sm">
+              <input id="upi-id-input" type="text" placeholder="aarav.kulkarni@okicici" class="flex-1 px-3.5 py-2.5 rounded DEFAULT border border-light-outline-variant bg-light-surface font-mono text-mono-md text-light-on-surface focus:border-light-secondary focus-visible:ring-2 focus-visible:ring-light-secondary focus:outline-none">
+              <button type="button" class="px-gutter-md py-2.5 rounded DEFAULT border border-light-outline-variant bg-light-surface text-light-primary font-label text-label-md hover:bg-light-surface-container">Verify VPA</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Payment Summary -->
+        <aside class="lg:col-span-5 bg-light-surface rounded-lg border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">Payment Summary</h2>
+
+          <div class="flex flex-col gap-2.5 py-gutter-sm border-y border-light-surface-container-high font-body text-body-md">
+            <div class="flex justify-between">
+              <span class="text-light-on-surface-variant">Student Name</span>
+              <span class="font-medium text-light-primary">Aarav Kulkarni</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-light-on-surface-variant">USN</span>
+              <span class="font-mono text-mono-md text-light-primary">1RV23CS042</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-light-on-surface-variant">Fee Category</span>
+              <span class="font-medium text-light-primary">Sem 5 Exam + Tuition</span>
+            </div>
+            <div class="flex justify-between pt-2 border-t border-light-surface-container-high">
+              <span class="text-light-on-surface-variant">Amount Payable</span>
+              <span class="font-mono text-mono-md text-light-primary tabular-nums">₹23,500</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-light-error">Late Penalty (Applicable)</span>
+              <span class="font-mono text-mono-md text-light-error tabular-nums">₹750</span>
+            </div>
+          </div>
+
+          <div class="flex items-baseline justify-between">
+            <span class="font-title text-title-md text-light-primary">Total Payable Amount</span>
+            <span class="font-headline text-headline-md text-light-primary tabular-nums">₹24,250</span>
+          </div>
+
+          <button id="pay-now-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded DEFAULT bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-light-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+            <span data-design-text-token="label-lg">Pay Now — ₹24,250</span>
+          </button>
+
+          <p class="font-body text-body-sm text-light-on-surface-variant text-center">
+            Protected by 256-bit TLS &amp; duplicate transaction prevention.
+          </p>
+        </aside>
+      </section>
+
+      <!-- STATE 2: PAYMENT SUCCESS -->
+      <section id="view-success" hidden class="max-w-2xl mx-auto w-full bg-light-surface rounded-xl border border-light-outline-variant p-gutter-xl shadow-sm flex flex-col items-center text-center gap-gutter-md">
+        <div class="w-16 h-16 rounded-full bg-light-success-container text-light-on-success-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">check_circle</span>
+        </div>
+        <h2 class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">Payment Successful!</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant max-w-md">
+          Your payment of <strong class="text-light-primary tabular-nums">₹24,250</strong> for USN <span class="font-mono">1RV23CS042</span> has been verified and recorded in real time.
+        </p>
+
+        <div class="w-full p-gutter-md rounded-lg bg-light-surface-container-low border border-light-surface-container-high flex flex-col gap-2 text-left font-body text-body-md">
+          <div class="flex justify-between"><span class="text-light-on-surface-variant">Transaction ID</span><span class="font-mono text-mono-md text-light-primary">TXN-VTU-912045</span></div>
+          <div class="flex justify-between"><span class="text-light-on-surface-variant">Payment Date</span><span class="tabular-nums text-light-primary">13 Dec 2026</span></div>
+          <div class="flex justify-between"><span class="text-light-on-surface-variant">Payment Method</span><span class="text-light-primary">UPI</span></div>
+          <div class="flex justify-between"><span class="text-light-on-surface-variant">Status</span><span class="font-label text-label-md text-light-success">Verified &amp; Paid</span></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-gutter-sm pt-gutter-sm">
+          <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-3 rounded DEFAULT bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+            <span>Download PDF Receipt</span>
+          </button>
+          <a href="../student-dashboard/StudentDashboard.html" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-3 rounded DEFAULT border border-light-outline-variant text-light-primary font-label text-label-lg hover:bg-light-surface-container">
+            <span>Return to Dashboard</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- STATE 3: PAYMENT FAILURE -->
+      <section id="view-failure" hidden class="max-w-2xl mx-auto w-full bg-light-surface rounded-xl border border-light-outline-variant p-gutter-xl shadow-sm flex flex-col items-center text-center gap-gutter-md">
+        <div class="w-16 h-16 rounded-full bg-light-error-container text-light-on-error-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">error</span>
+        </div>
+        <h2 class="font-headline text-headline-md text-light-error" data-design-text-token="headline-md">Payment Failed</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant max-w-md">
+          The UPI authorization timed out before bank confirmation. No duplicate charge was created; any debited amount is auto-refunded within 24–48 hours.
+        </p>
+
+        <div class="w-full p-gutter-md rounded-lg bg-light-error-container/30 border border-light-error-container flex flex-col gap-2 text-left font-body text-body-md">
+          <div class="flex justify-between"><span class="text-light-on-error-container">Reference ID</span><span class="font-mono text-mono-md text-light-on-error-container">ERR-UPI-4081</span></div>
+          <div class="flex justify-between"><span class="text-light-on-error-container">Amount</span><span class="font-mono text-mono-md text-light-on-error-container tabular-nums">₹24,250</span></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-gutter-sm pt-gutter-sm">
+          <button type="button" data-state-btn="checkout" class="state-btn inline-flex items-center gap-gutter-xs px-gutter-lg py-3 rounded DEFAULT bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+            <span>Retry Payment</span>
+          </button>
+          <a href="../student-dashboard/StudentDashboard.html" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-3 rounded DEFAULT border border-light-outline-variant text-light-primary font-label text-label-lg hover:bg-light-surface-container">
+            <span>Back to Dashboard</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById('student-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    const openBtn = document.getElementById('open-sidebar-btn');
+    const closeBtn = document.getElementById('close-sidebar-btn');
+    function toggleSidebar(show) {
+      if (!sidebar || !backdrop) return;
+      if (show) { sidebar.classList.remove('-translate-x-full'); backdrop.hidden = false; }
+      else { sidebar.classList.add('-translate-x-full'); backdrop.hidden = true; }
+    }
+    if (openBtn) openBtn.addEventListener('click', () => toggleSidebar(true));
+    if (closeBtn) closeBtn.addEventListener('click', () => toggleSidebar(false));
+    if (backdrop) backdrop.addEventListener('click', () => toggleSidebar(false));
+
+    const viewCheckout = document.getElementById('view-checkout');
+    const viewSuccess = document.getElementById('view-success');
+    const viewFailure = document.getElementById('view-failure');
+    const stateBtns = document.querySelectorAll('.state-btn');
+    const payNowBtn = document.getElementById('pay-now-btn');
+
+    function setState(state) {
+      if (viewCheckout) viewCheckout.hidden = state !== 'checkout';
+      if (viewSuccess) viewSuccess.hidden = state !== 'success';
+      if (viewFailure) viewFailure.hidden = state !== 'failure';
+    }
+
+    stateBtns.forEach((btn) => {
+      btn.addEventListener('click', () => setState(btn.getAttribute('data-state-btn')));
+    });
+    if (payNowBtn) {
+      payNowBtn.addEventListener('click', () => setState('success'));
+    }
+  </script>
+
+
+</body></html>

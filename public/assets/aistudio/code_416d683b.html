@@ -1,0 +1,428 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complete Fee Structure — VTU FeeConnect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#0F172A',
+        'brand-royal': '#1E40AF',
+        'brand-canvas': '#F8FAFC',
+        'brand-success': '#15803D',
+        'brand-pending': '#B45309',
+        'brand-penalty': '#B91C1C',
+        'light-primary': '#0F172A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E2E8F0',
+        'light-on-primary-container': '#0F172A',
+        'light-secondary': '#1E40AF',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBEAFE',
+        'light-on-secondary-container': '#1E3A8A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-success': '#15803D',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#DCFCE7',
+        'light-on-success-container': '#14532D',
+        'light-pending': '#B45309',
+        'light-on-pending': '#FFFFFF',
+        'light-pending-container': '#FEF3C7',
+        'light-on-pending-container': '#78350F',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;family=Red+Hat+Display:wght@600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-light-primary/40 lg:hidden"></div>
+
+  <!-- Student Sidebar Navigation (Shared Shell Verbatim) -->
+  <aside id="student-sidebar" class="fixed inset-y-0 left-0 z-50 w-[260px] bg-light-surface border-r border-light-outline-variant min-h-[1024px] flex flex-col transform -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-20 px-gutter-lg flex items-center justify-between border-b border-light-surface-container-high">
+      <a href="../home/HomeLanding.html" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"></path>
+            <path d="M9 12l2 2 4-4"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-light-primary leading-tight">VTU FeeConnect</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant">Student Portal</span>
+        </div>
+      </a>
+      <button id="close-sidebar-btn" type="button" aria-label="Close sidebar" class="lg:hidden text-light-on-surface-variant hover:text-light-primary">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <nav class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-1 overflow-y-auto" aria-label="Student Dashboard Navigation">
+      <a href="../student-dashboard/StudentDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded DEFAULT text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+        <span>Dashboard</span>
+      </a>
+      <a href="../fee-structure/CompleteFeeStructure.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded DEFAULT bg-light-primary text-light-on-primary font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">table_chart</span>
+        <span>My Fee Structure</span>
+      </a>
+      <a href="#vtu-account" class="flex items-center gap-3 px-3 py-2.5 rounded DEFAULT text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance</span>
+        <span>VTU Fee Account</span>
+      </a>
+      <a href="#college-account" class="flex items-center gap-3 px-3 py-2.5 rounded DEFAULT text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+        <span>College Fee Account</span>
+      </a>
+      <a href="../online-payment/OnlinePayment.html" class="flex items-center gap-3 px-3 py-2.5 rounded DEFAULT text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+        <span>Pay Fees</span>
+      </a>
+      <a href="#penalties" class="flex items-center justify-between px-3 py-2.5 rounded DEFAULT text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change">
+        <span class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">gavel</span>
+          <span>Penalties</span>
+        </span>
+        <span class="px-2 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-md tabular-nums">2</span>
+      </a>
+      <a href="#payment-history" class="flex items-center gap-3 px-3 py-2.5 rounded DEFAULT text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+        <span>Payment History</span>
+      </a>
+      <a href="#download-receipts" class="flex items-center gap-3 px-3 py-2.5 rounded DEFAULT text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+        <span>Download Receipts</span>
+      </a>
+      <a href="#help-support" class="flex items-center gap-3 px-3 py-2.5 rounded DEFAULT text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+        <span>Help &amp; Support</span>
+      </a>
+    </nav>
+
+    <div class="p-gutter-md border-t border-light-surface-container-high flex flex-col gap-1">
+      <a href="#profile" class="flex items-center gap-3 px-3 py-2 rounded DEFAULT text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+        <span>Profile</span>
+      </a>
+      <a href="../home/HomeLanding.html" class="flex items-center gap-3 px-3 py-2 rounded DEFAULT text-light-error hover:bg-light-error-container font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        <span>Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 h-20 bg-light-surface border-b border-light-outline-variant px-gutter-md md:px-gutter-xl flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <button id="open-sidebar-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded DEFAULT bg-light-surface-container text-light-primary">
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+        <div>
+          <h1 class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">Complete Fee Structure</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant hidden sm:block" data-design-text-token="body-sm">All 10 Fee Categories • 4-Year Engineering Ledger (Demo Data)</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">info</span>
+          <span>Demo Data</span>
+        </span>
+        <div class="flex items-center gap-2.5 pl-gutter-sm border-l border-light-outline-variant">
+          <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-md">AK</div>
+          <div class="hidden md:flex flex-col">
+            <span class="font-label text-label-md text-light-primary">Aarav Kulkarni</span>
+            <span class="font-mono text-body-sm text-light-on-surface-variant">1RV23CS042</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- 4-Year Selector Tabs -->
+      <section class="bg-light-surface rounded-lg border border-light-outline-variant p-gutter-md shadow-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-xs" role="tablist" aria-label="Engineering Year Filter">
+          <button type="button" role="tab" aria-selected="false" class="year-tab px-3.5 py-2 rounded DEFAULT font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container">1st Year (2024–25)</button>
+          <button type="button" role="tab" aria-selected="false" class="year-tab px-3.5 py-2 rounded DEFAULT font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container">2nd Year (2025–26)</button>
+          <button type="button" role="tab" aria-selected="true" class="year-tab px-3.5 py-2 rounded DEFAULT font-label text-label-md bg-light-primary text-light-on-primary">3rd Year (2026–27)</button>
+          <button type="button" role="tab" aria-selected="false" class="year-tab px-3.5 py-2 rounded DEFAULT font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container">4th Year (Upcoming)</button>
+        </div>
+
+        <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded DEFAULT border border-light-outline-variant bg-light-surface text-light-primary font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+          <span>Download Fee Statement (PDF)</span>
+        </button>
+      </section>
+
+      <!-- Search & Filter Bar -->
+      <section class="bg-light-surface rounded-lg border border-light-outline-variant p-gutter-md shadow-sm grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center">
+        <div class="md:col-span-6 relative flex items-center">
+          <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">search</span>
+          <input id="fee-search-input" type="search" placeholder="Search fee category (e.g. Tuition, VTU, Library)..." class="w-full pl-10 pr-3.5 py-2.5 rounded DEFAULT border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md placeholder:text-light-outline focus:border-light-secondary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+        </div>
+        <div class="md:col-span-3">
+          <select id="status-filter" aria-label="Filter by payment status" class="w-full px-3 py-2.5 rounded DEFAULT border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-secondary focus-visible:ring-2 focus-visible:ring-light-secondary focus:outline-none">
+            <option value="all">All Statuses</option>
+            <option value="Paid">Paid</option>
+            <option value="Pending">Pending</option>
+            <option value="Penalty">Penalty</option>
+          </select>
+        </div>
+        <div class="md:col-span-3 flex justify-end">
+          <a href="../online-payment/OnlinePayment.html" class="w-full text-center inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded DEFAULT bg-light-secondary text-light-on-secondary font-label text-label-lg hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+            <span>Pay All Pending</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Complete 10-Category Fee Management Table -->
+      <section class="bg-light-surface rounded-lg border border-light-outline-variant shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md text-light-on-surface-variant">Fee Category</th>
+                <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md text-light-on-surface-variant">Academic Year</th>
+                <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md text-light-on-surface-variant">Semester</th>
+                <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md text-light-on-surface-variant text-right">Total Amount</th>
+                <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md text-light-on-surface-variant text-right">Paid Amount</th>
+                <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md text-light-on-surface-variant text-right">Pending Amount</th>
+                <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md text-light-on-surface-variant">Due Date</th>
+                <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md text-light-on-surface-variant">Payment Status</th>
+              </tr>
+            </thead>
+            <tbody id="fee-table-body" class="divide-y divide-light-surface-container-high">
+              <tr data-status="Pending" class="fee-row hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-md py-3.5 font-body text-body-md font-medium text-light-primary">1. College Tuition Fees</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">2026–27</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface-variant">Sem 5</td>
+                <td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-on-surface text-right tabular-nums">₹84,000</td>
+                <td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-success text-right tabular-nums">₹65,000</td>
+                <td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-pending text-right tabular-nums">₹19,000</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">20 Dec 2026</td>
+                <td class="px-gutter-md py-3.5"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-pending-container text-light-on-pending-container font-label text-label-md">Pending</span></td>
+              </tr>
+              <tr data-status="Paid" class="fee-row hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-md py-3.5 font-body text-body-md font-medium text-light-primary">2. VTU University Fees</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">2026–27</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface-variant">Sem 5</td>
+                <td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-on-surface text-right tabular-nums">₹14,000</td>
+                <td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-success text-right tabular-nums">₹14,000</td>
+                <td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-on-surface-variant text-right tabular-nums">₹0</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">25 Nov 2026</td>
+                <td class="px-gutter-md py-3.5"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-md">Paid</span></td>
+              </tr>
+              <tr data-status="Pending" class="fee-row hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-md py-3.5 font-body text-body-md font-medium text-light-primary">3. Examination Fees</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">2026–27</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface-variant">Sem 5</td>
+                <td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-on-surface text-right tabular-nums">₹4,250</td>
+                <td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-on-surface-variant text-right tabular-nums">₹0</td>
+                <td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-pending text-right tabular-nums">₹4,250</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">18 Dec 2026</td>
+                <td class="px-gutter-md py-3.5"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-pending-container text-light-on-pending-container font-label text-label-md">Pending</span></td>
+              </tr>
+              <tr data-status="Paid" class="fee-row hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-md py-3.5 font-body text-body-md font-medium text-light-primary">4. College Activity Fees</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">2026–27</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface-variant">Sem 5</td>
+                <td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-on-surface text-right tabular-nums">₹3,000</td>
+                <td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-success text-right tabular-nums">₹3,000</td>
+                <td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-on-surface-variant text-right tabular-nums">₹0</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">15 Nov 2026</td>
+                <td class="px-gutter-md py-3.5"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-md">Paid</span></td>
+              </tr>
+              <tr data-status="Paid" class="fee-row hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-md py-3.5 font-body text-body-md font-medium text-light-primary">5. Sports Fees</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">2026–27</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface-variant">Sem 5</td>
+                <td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-on-surface text-right tabular-nums">₹2,500</td>
+                <td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-success text-right tabular-nums">₹2,500</td>
+                <td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-on-surface-variant text-right tabular-nums">₹0</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">15 Nov 2026</td>
+                <td class="px-gutter-md py-3.5"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-md">Paid</span></td>
+              </tr>
+              <tr data-status="Paid" class="fee-row hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-md py-3.5 font-body text-body-md font-medium text-light-primary">6. Cultural Event Fees</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">2026–27</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface-variant">Sem 5</td>
+                <td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-on-surface text-right tabular-nums">₹2,000</td>
+                <td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-success text-right tabular-nums">₹2,000</td>
+                <td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-on-surface-variant text-right tabular-nums">₹0</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">15 Nov 2026</td>
+                <td class="px-gutter-md py-3.5"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-md">Paid</span></td>
+              </tr>
+              <tr data-status="Paid" class="fee-row hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-md py-3.5 font-body text-body-md font-medium text-light-primary">7. Library Fees</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">2026–27</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface-variant">Sem 5</td>
+                <td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-on-surface text-right tabular-nums">₹2,750</td>
+                <td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-success text-right tabular-nums">₹2,750</td>
+                <td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-on-surface-variant text-right tabular-nums">₹0</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">05 Nov 2026</td>
+                <td class="px-gutter-md py-3.5"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-md">Paid</span></td>
+              </tr>
+              <tr data-status="Paid" class="fee-row hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-md py-3.5 font-body text-body-md font-medium text-light-primary">8. Laboratory Fees</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">2026–27</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface-variant">Sem 5</td>
+                <td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-on-surface text-right tabular-nums">₹5,000</td>
+                <td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-success text-right tabular-nums">₹5,000</td>
+                <td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-on-surface-variant text-right tabular-nums">₹0</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">05 Nov 2026</td>
+                <td class="px-gutter-md py-3.5"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-md">Paid</span></td>
+              </tr>
+              <tr data-status="Penalty" class="fee-row hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-md py-3.5 font-body text-body-md font-medium text-light-error">9. Penalty Fees (Late &amp; Library)</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">2026–27</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface-variant">Sem 5</td>
+                <td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-error text-right tabular-nums">₹750</td>
+                <td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-on-surface-variant text-right tabular-nums">₹0</td>
+                <td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-error text-right tabular-nums">₹750</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-light-error tabular-nums">15 Dec 2026</td>
+                <td class="px-gutter-md py-3.5"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-md">Penalty</span></td>
+              </tr>
+              <tr data-status="Pending" class="fee-row hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-md py-3.5 font-body text-body-md font-medium text-light-primary">10. Other Approved Fees (ID &amp; Alumni)</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">2026–27</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface-variant">Sem 5</td>
+                <td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-on-surface text-right tabular-nums">₹250</td>
+                <td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-on-surface-variant text-right tabular-nums">₹0</td>
+                <td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-pending text-right tabular-nums">₹250</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">20 Dec 2026</td>
+                <td class="px-gutter-md py-3.5"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-pending-container text-light-on-pending-container font-label text-label-md">Pending</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById('student-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    const openBtn = document.getElementById('open-sidebar-btn');
+    const closeBtn = document.getElementById('close-sidebar-btn');
+    function toggleSidebar(show) {
+      if (!sidebar || !backdrop) return;
+      if (show) { sidebar.classList.remove('-translate-x-full'); backdrop.hidden = false; }
+      else { sidebar.classList.add('-translate-x-full'); backdrop.hidden = true; }
+    }
+    if (openBtn) openBtn.addEventListener('click', () => toggleSidebar(true));
+    if (closeBtn) closeBtn.addEventListener('click', () => toggleSidebar(false));
+    if (backdrop) backdrop.addEventListener('click', () => toggleSidebar(false));
+
+    const searchInput = document.getElementById('fee-search-input');
+    const statusFilter = document.getElementById('status-filter');
+    const rows = document.querySelectorAll('.fee-row');
+
+    function filterTable() {
+      const q = (searchInput?.value || '').toLowerCase();
+      const status = statusFilter?.value || 'all';
+      rows.forEach((row) => {
+        const text = row.textContent.toLowerCase();
+        const rowStatus = row.getAttribute('data-status');
+        const matchesSearch = text.includes(q);
+        const matchesStatus = status === 'all' || rowStatus === status;
+        row.hidden = !(matchesSearch && matchesStatus);
+      });
+    }
+    if (searchInput) searchInput.addEventListener('input', filterTable);
+    if (statusFilter) statusFilter.addEventListener('change', filterTable);
+  </script>
+
+
+</body></html>
