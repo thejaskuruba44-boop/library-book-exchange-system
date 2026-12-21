@@ -1,0 +1,80 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# This repository is a native Android app (Kotlin + Jetpack Compose, built with
+# Gradle). Gradle produces an APK, not a website, so Netlify does not build it.
+# The only web content is the static HTML design mockups exported by AI Studio
+# in public/assets/aistudio. They need no build step, so Netlify publishes the
+# public folder as is.
+[build]
+  publish = "public"
+  command = ""
+
+# The mockups have hashed file names but link to each other through paths like
+# ../home/HomeLanding.html that don't exist in the repo. These rewrites serve
+# the right mockup at the home page and at each linked path. The /assets/...
+# variants cover links followed from a mockup opened by its file URL.
+
+[[redirects]]
+  from = "/"
+  to = "/assets/aistudio/code_fe291b19.html"
+  status = 200
+
+[[redirects]]
+  from = "/home/*"
+  to = "/assets/aistudio/code_fe291b19.html"
+  status = 200
+
+[[redirects]]
+  from = "/assets/home/*"
+  to = "/assets/aistudio/code_fe291b19.html"
+  status = 200
+
+[[redirects]]
+  from = "/fee-structure/*"
+  to = "/assets/aistudio/code_416d683b.html"
+  status = 200
+
+[[redirects]]
+  from = "/assets/fee-structure/*"
+  to = "/assets/aistudio/code_416d683b.html"
+  status = 200
+
+[[redirects]]
+  from = "/online-payment/*"
+  to = "/assets/aistudio/code_533aabb3.html"
+  status = 200
+
+[[redirects]]
+  from = "/assets/online-payment/*"
+  to = "/assets/aistudio/code_533aabb3.html"
+  status = 200
+
+[[redirects]]
+  from = "/student-dashboard/*"
+  to = "/assets/aistudio/code_dbbddb0a.html"
+  status = 200
+
+[[redirects]]
+  from = "/assets/student-dashboard/*"
+  to = "/assets/aistudio/code_dbbddb0a.html"
+  status = 200
+
+[[redirects]]
+  from = "/auth-signin/*"
+  to = "/assets/aistudio/code_603a0671.html"
+  status = 200
+
+[[redirects]]
+  from = "/assets/auth-signin/*"
+  to = "/assets/aistudio/code_603a0671.html"
+  status = 200
+
+[[redirects]]
+  from = "/auth-signup/*"
+  to = "/assets/aistudio/code_bf22107f.html"
+  status = 200
+
+[[redirects]]
+  from = "/assets/auth-signup/*"
+  to = "/assets/aistudio/code_bf22107f.html"
+  status = 200
